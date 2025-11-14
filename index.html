@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermal Expansion Animations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- Linear Expansion: Railway Track --- */
+        .rail {
+            height: 40px;
+            background-color: #71717a; /* zinc-500 */
+            border-top: 4px solid #a1a1aa; /* zinc-400 */
+            border-bottom: 4px solid #52525b; /* zinc-600 */
+            transition: transform 1.5s ease-in-out;
+        }
+        
+        /* The "expanded" state */
+        .rail-container.expanded .rail-left {
+            transform-origin: right;
+            transform: scaleX(1.05);
+        }
+        .rail-container.expanded .rail-right {
+            transform-origin: left;
+            transform: scaleX(1.05);
+        }
+        
+        .sleeper {
+            height: 15px;
+            width: 100%;
+            background-color: #7f5539; /* A brown color for the wooden sleeper */
+            position: absolute;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* --- Area Expansion: Metal Sheet --- */
+        .metal-sheet {
+            width: 150px;
+            height: 150px;
+            background-color: #d4d4d8; /* zinc-300 */
+            border: 2px solid #52525b; /* zinc-600 */
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            transition: transform 1.5s ease-in-out;
+            transform-origin: center;
+        }
+        .metal-sheet-grid-cell {
+            border: 1px dashed #71717a; /* zinc-500 */
+        }
+        
+        /* The "expanded" state */
+        .metal-sheet.expanded {
+            transform: scale(1.1);
+        }
+
+        /* --- Volume Expansion: Hot Air Balloon --- */
+        .balloon-envelope {
+            width: 150px;
+            height: 200px;
+            background-image: radial-gradient(circle, #f87171, #ef4444); /* red-400 to red-500 */
+            border-radius: 50% 50% 30% 30%;
+            border: 2px solid #b91c1c; /* red-700 */
+            transition: transform 1.5s ease-in-out;
+            transform-origin: bottom;
+            position: relative;
+        }
+        
+        .balloon-basket {
+            width: 60px;
+            height: 40px;
+            background-color: #a16207; /* yellow-700 */
+            border: 2px solid #451a03; /* yellow-900 */
+            margin-top: -10px;
+            z-index: 10;
+        }
+        
+        /* The "expanded" state */
+        .balloon.expanded .balloon-envelope {
+            transform: scale(1.2);
+        }
+
+        .flame {
+            width: 20px;
+            height: 0px;
+            background-color: #f97316; /* orange-500 */
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s ease-in-out;
+            opacity: 0;
+        }
+        
+        .balloon.expanded .flame {
+            height: 30px;
+            opacity: 1;
+        }
+        
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-10">
+    <div class="container mx-auto max-w-5xl p-4">
+        
+        <h1 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-10">Animations of Thermal Expansion</h1>
+
+        <!-- 1. Linear Expansion -->
+        <div class="bg-white rounded-lg shadow-xl p-6 mb-8">
+            <h2 class="text-2xl font-bold text-blue-700 mb-3">1. Linear Expansion (Change in Length)</h2>
+            <p class="mb-4 text-gray-700">This example shows two sections of a railway track. On a hot day, the metal expands in length. The small "expansion joint" (the gap) gives the rails space to grow without buckling.</p>
+            
+            <!-- Animation Area -->
+            <div class->
+                <div id="rail-container" class="rail-container my-10 relative h-[100px] flex justify-center items-center overflow-hidden">
+                    <!-- Sleepers -->
+                    <div class="sleeper" style="top: 30px;"></div>
+                    <div class="sleeper" style="top: 70px;"></div>
+
+                    <!-- Rails -->
+                    <div class="flex justify-center w-full relative">
+                        <div class="rail rail-left w-2/5"></div>
+                        <div class="w-2 h-10 bg-gray-100"></div> <!-- The Gap -->
+                        <div class="rail rail-right w-2/5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex justify-center space-x-4">
+                <button id="heat-linear" class="px-5 py-2 font-semibold bg-red-500 text-white rounded-lg shadow-md hover:bg-red-600 transition-colors">
+                    🔥 Heat
+                </button>
+                <button id="cool-linear" class="px-5 py-2 font-semibold bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition-colors">
+                    ❄️ Cool
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Area Expansion -->
+        <div class="bg-white rounded-lg shadow-xl p-6 mb-8">
+            <h2 class="text-2xl font-bold text-green-700 mb-3">2. Area Expansion (Change in Area)</h2>
+            <p class="mb-4 text-gray-700">This example shows a flat metal sheet. When heated, it expands in both length and width, causing its total surface area to increase. This is why a tight metal jar lid will loosen under hot water (it expands more than the glass).</p>
+            
+            <!-- Animation Area -->
+            <div class="my-10 h-[250px] flex justify-center items-center overflow-hidden">
+                <div id="metal-sheet" class="metal-sheet">
+                    <div class="metal-sheet-grid-cell"></div>
+                    <div class="metal-sheet-grid-cell"></div>
+                    <div class="metal-sheet-grid-cell"></div>
+                    <div class="metal-sheet-grid-cell"></div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex justify-center space-x-4">
+                <button id="heat-area" class="px-5 py-2 font-semibold bg-red-500 text-white rounded-lg shadow-md hover:bg-red-600 transition-colors">
+                    🔥 Heat
+                </button>
+                <button id="cool-area" class="px-5 py-2 font-semibold bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition-colors">
+                    ❄️ Cool
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Volume Expansion -->
+        <div class="bg-white rounded-lg shadow-xl p-6">
+            <h2 class="text-2xl font-bold text-purple-700 mb-3">3. Volume Expansion (Change in Volume)</h2>
+            <p class="mb-4 text-gray-700">This example shows a hot air balloon. When the air (a gas) inside the envelope is heated, it expands dramatically, increasing its volume. This makes the air inside less dense, causing the balloon to rise.</p>
+            
+            <!-- Animation Area -->
+            <div class="my-10 h-[350px] flex justify-center items-center overflow-hidden">
+                <div id="balloon" class="balloon flex flex-col items-center">
+                    <div class="balloon-envelope"></div>
+                    <div class="balloon-basket relative">
+                         <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex justify-center space-x-4">
+                <button id="heat-volume" class="px-5 py-2 font-semibold bg-red-500 text-white rounded-lg shadow-md hover:bg-red-600 transition-colors">
+                    🔥 Heat
+                </button>
+                <button id="cool-volume" class="px-5 py-2 font-semibold bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition-colors">
+                    ❄️ Cool
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Linear ---
+            const railContainer = document.getElementById('rail-container');
+            const heatLinearBtn = document.getElementById('heat-linear');
+            const coolLinearBtn = document.getElementById('cool-linear');
+
+            heatLinearBtn.addEventListener('click', () => {
+                railContainer.classList.add('expanded');
+            });
+            coolLinearBtn.addEventListener('click', () => {
+                railContainer.classList.remove('expanded');
+            });
+
+            // --- Area ---
+            const metalSheet = document.getElementById('metal-sheet');
+            const heatAreaBtn = document.getElementById('heat-area');
+            const coolAreaBtn = document.getElementById('cool-area');
+
+            heatAreaBtn.addEventListener('click', () => {
+                metalSheet.classList.add('expanded');
+            });
+            coolAreaBtn.addEventListener('click', () => {
+                metalSheet.classList.remove('expanded');
+            });
+
+            // --- Volume ---
+            const balloon = document.getElementById('balloon');
+            const heatVolumeBtn = document.getElementById('heat-volume');
+            const coolVolumeBtn = document.getElementById('cool-volume');
+
+            heatVolumeBtn.addEventListener('click', () => {
+                balloon.classList.add('expanded');
+            });
+            coolVolumeBtn.addEventListener('click', () => {
+                balloon.classList.remove('expanded');
+            });
+        });
+    </script>
+
+</body>
+</html>
